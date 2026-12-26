@@ -90,7 +90,7 @@ def build(S):
     L = town.build(houses={"L4": dict(shop=False, balconies=False, floors=3, roof="gable", brick=False), "R3": dict(shop=True, floors=3), "L1": dict(shop=True, floors=4), "R1": dict(shop=False)}); K = {k: coll(k) for k in ("loose","people","fx","cams","ropes")}
     nature.sky(S["sky"], math.radians(230), strength=1.25, sun=6.2)
     # --- physics
-    B = shapes_of(L, S); T = bake(B, L, work/"bake.npz"); ev = T.water(SEA, lambda p: p[1] < QUAY); hits = T.impacts(1.6, lambda n: not n.startswith(("orange","tray"))); wt = np.clip(W, 0, 11.4); obj = {}
+    B = shapes_of(L, S); T = bake(B, L, work/"bake.npz"); ev = T.water(SEA, lambda p: p[1] < QUAY, floats=lambda n: n.startswith(("orange","tray","board","stall","chair"))); hits = T.impacts(1.6, lambda n: not n.startswith(("orange","tray"))); wt = np.clip(W, 0, 11.4); obj = {}
     for nm, me, px, Mx, *_ in B:
         o = obj[nm] = inst(nm, me, K["loose"], Mx); p, q = T.at(nm, wt)
         if nm.startswith("car") and p[-1, 2] < SEA: p[late, 2] = -6                                                 # long sunk twelve minutes later
@@ -166,5 +166,5 @@ def build(S):
     shot("H1_knot", b["H1"], b["H2"], mix((24.35,QUAY-10.6,.42), (24.15,QUAY-10.2,.62)), mix((25.15,QUAY-13.1,-.02), (25.35,QUAY-14.0,.12)), 28)
     shot("H2_fleet", b["H2"], b["end"], mix((-3,-14,12), (4,10,34)), mix((2,-80,-6), (3,-95,-4)), 27)
     sc = scene.setup(S["w"], S["h"], S["pct"], S["spp"], fps, S["blur"], threads=S.get("threads", 0)); scene.haze(); sc.frame_start = 1; sc.frame_end = N; bpy.context.scene.camera = sc.timeline_markers[0].camera
-    rep = {"splashes": ev, "impacts": hits, "shots": sh, "bodies": len(B), "speed": {n: [float(v) for v in T.speed(n, np.arange(0, 11.4, .05))] for n in (TAXI,)}, "taxi_end": tx[np.argmin(abs(W-11))].tolist(), "end": {f"car{i:02d}": [round(float(z),2) for z in T.P[-1, T.ix[f"car{i:02d}"]]] for i in range(len(CARS))}}
+    rep = {"splashes": ev, "impacts": hits, "shots": sh, "bodies": len(B), "speed": {"taxi": [float(v) for v in T.speed(TAXI, np.arange(0, 11.4, .05))], "street": np.max([T.speed(f"car{i:02d}", np.arange(0, 11.4, .05)) for i in range(len(CARS))], 0).tolist()}, "taxi_end": tx[np.argmin(abs(W-11))].tolist(), "end": {f"car{i:02d}": [round(float(z),2) for z in T.P[-1, T.ix[f"car{i:02d}"]]] for i in range(len(CARS))}}
     (work/"report.json").write_text(json.dumps(rep)); return rep

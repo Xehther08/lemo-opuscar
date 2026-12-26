@@ -33,7 +33,7 @@ def digits(d, xy, s, f, fill):
 @lru_cache(8)
 def _shade():
     """soft dark corner behind the read-out and band behind captions: legibility without boxes"""
-    yy, xx = np.mgrid[0:H, 0:W]; a = .56*np.exp(-(((xx-260)/500.)**2+((yy-310)/200.)**2)); return a.astype(np.float32)
+    yy, xx = np.mgrid[0:H, 0:W]; u = np.clip((640-yy)/420., 0, 1); a = .40*u*u*(3-2*u); return a.astype(np.float32)
 def shade_caption(y, k):
     yy = np.arange(H)[:, None]; return (k*.42*np.exp(-((yy-y)/110.)**2)).astype(np.float32)*np.ones((1, W), np.float32)
 

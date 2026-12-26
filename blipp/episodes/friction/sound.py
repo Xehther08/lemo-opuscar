@@ -21,7 +21,7 @@ def make(ep, w):
     low = signal.sosfilt(signal.butter(3, 320, fs=SR, output="sos"), L, axis=0); off = np.interp(t, [b["T0"]-.05, b["T0"]+.15, b["T5"], b["T5"]+.4], [0,1,1,0])[:, None]; g = np.interp(t, [0,.6,b["C"],b["T0"],b["T5"],b["G"],b["G"]+.8,b["end"],D], [.0,.8,.55,.5,.4,.4,1.0,.9,.0])[:, None]; A.x += (L*(1-off)+low*1.4*off)*g*.55
     # --- friction goes
     B.add(riser(2.2), b["T0"]-2.2, .5); B.add(sub_drop(), b["T0"], .85)
-    v = np.interp([C.world(x) for x in t[::480]], np.arange(len(s := next(iter(rep["speed"].values()))))*.05, s); v = np.repeat(v, 480)[:n]; v = np.pad(v, (0, n-len(v))); on = ((t > b["T0"]) & (t < b["G"]))[:, None]; B.x += noise(n, 45, 190, 6)*(v/12)[:, None]**1.5*.30*on+noise(n, 500, 2600, 7)*(v/12)[:, None]**2*.022*on
+    v = np.interp([C.world(x) for x in t[::480]], np.arange(len(s := rep["speed"]["street"]))*.05, s); v = np.repeat(v, 480)[:n]; v = np.pad(v, (0, n-len(v))); on = ((t > b["T0"]) & (t < b["G"]))[:, None]; B.x += noise(n, 45, 190, 6)*(v/12)[:, None]**1.5*.30*on+noise(n, 500, 2600, 7)*(v/12)[:, None]**2*.022*on
     for k in range(1, 5): B.add(tick(1500 if k < 4 else 1900), at(k), .30)
     for q in np.arange(4.2, 5, .2): B.add(tick(2100), at(q), .22)
     hits = rep["impacts"]; ph = [h for h in hits if h[1].startswith(("pipe","board")) and h[2] > 1.7]; last = -9

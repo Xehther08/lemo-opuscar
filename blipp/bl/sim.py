@@ -59,7 +59,7 @@ class Track:
         p = s.P[k, i]*(1-u)+s.P[k+1, i]*u; q = s.Q[k, i]*(1-u)+s.Q[k+1, i]*u; return p, q/np.linalg.norm(q, axis=1, keepdims=True)
     def speed(s, name, t, w=.05): a, _ = s.at(name, np.atleast_1d(t)-w); b, _ = s.at(name, np.atleast_1d(t)+w); return np.linalg.norm(b-a, axis=1)/(2*w)
 
-    def water(s, level, inside, float_z=-.55, sink=.05, tau=.7):
+    def water(s, level, inside, float_z=-.55, sink=.05, tau=.7, floats=lambda name: True):
         """Bullet has no water. From the instant a body crosses the surface: drag eats its speed, buoyancy brings
         it to a slow bob, it pitches nose-down and settles. Returns splash events."""
         ev = []; n = len(s.P); rest = []
@@ -76,6 +76,7 @@ class Track:
             zf = level+(float_z if big else -.02); t = np.arange(n-f0)/s.fps; tv = tau if big else .25; w = 2*math.pi*(.42 if big else 1.1); z0 = p0[2]-zf; vz = max(v[2], -9)*.75; d = 1.1 if big else 2.0
             s.P[f0:, i, 0] = p0[0]+v[0]*tv*(1-np.exp(-t/tv)); s.P[f0:, i, 1] = p0[1]+v[1]*tv*(1-np.exp(-t/tv))
             s.P[f0:, i, 2] = zf+np.exp(-d*t)*(z0*np.cos(w*t)+(vz+d*z0)/w*np.sin(w*t))-(sink*np.maximum(0, t-1.2)**1.15 if big else 0)
+            if not big and not floats(nm): s.P[f0:, i, 2] = p0[2]-.9*t+(v[2]+.9)*.18*(1-np.exp(-t/.18))          # steel and stone go down
             if big:                                     # hulls do not share the same water: later cars settle beside earlier ones
                 end = [p0[0]+v[0]*tv, p0[1]+v[1]*tv]; dx = 0.0
                 for (a, b) in rest:

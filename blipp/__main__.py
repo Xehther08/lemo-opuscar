@@ -38,7 +38,7 @@ def do_audio(a):
 def do_assemble(a):
     from . import assemble; e, ep, w, _ = ctx(a); assemble.make(ep, w, a.quality, a.step)
 def do_check(a):
-    from . import check; e, ep, w, _ = ctx(a); sys.exit(0 if check.run(ep, w, a.quality) else 1)
+    from . import check; e, ep, w, _ = ctx(a); sys.exit(0 if check.run(ep, w, a.quality, a.step) else 1)
 def do_all(a): [f(a) for f in (do_assets, do_voice, do_plan, do_build, do_render, do_audio, do_assemble, do_check)]
 
 if __name__ == "__main__":
