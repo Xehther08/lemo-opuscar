@@ -13,7 +13,7 @@ def run(ep, w, quality="final"):
     mv = np.abs(np.diff(x[:n3, 45:115], axis=0)).mean((1, 2)); run_ = best = 0
     for z in mv < .04: run_ = run_+1 if z else 0; best = max(best, run_)
     ok("picture never freezes (>0.4 s)", best < .4*p["fps"], f"longest still run {best} frames")
-    cuts = np.flatnonzero(mv > 14)+1; want = sorted(round(b[k]*p["fps"]) for k in ("B1","B2","C","D1","D2","E1","E2","F1","F2","G","H1","H2")); near = [min(abs(c-z) for c in cuts) if len(cuts) else 99 for z in want]; ok("cuts fall on the beats", sum(z <= 1 for z in near) >= len(want)-2, f"{sum(z <= 1 for z in near)}/{len(want)} found")
+    cuts = np.flatnonzero(mv > 14)+1; want = sorted(round(b[k]*p["fps"]) for k in ("B1","B2","C","C2","D1","D2","E1","E2","F1","F2","G","H1","H2")); near = [min(abs(c-z) for c in cuts) if len(cuts) else 99 for z in want]; ok("cuts fall on the beats", sum(z <= 1 for z in near) >= len(want)-2, f"{sum(z <= 1 for z in near)}/{len(want)} found")
     r = importlib.import_module(f"blipp.episodes.{ep['slug']}.readouts").make(p, w); ts = np.arange(b["T0"]+.05, b["T5"], 1/p["fps"]); err = max(abs(float(r(t)["value"])-(5-C.world(t))) for t in ts); ok("countdown equals the simulation clock", err < .006, f"max error {err:.3f} s"); vals = [float(r(t)["value"]) for t in ts]; ok("countdown only goes down", all(i >= j for i, j in zip(vals, vals[1:])))
     ws = [z for c in p["captions"] for z in c]; ok("captions in order", all(i[1] <= j[1] for i, j in zip(ws, ws[1:]))); 
     for c, n, z in R: print("PASS" if c else "FAIL", n, z)

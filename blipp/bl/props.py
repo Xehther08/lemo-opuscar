@@ -1,5 +1,6 @@
 """Street and harbour props, all in metres."""
 import math, random
+import bpy, bmesh
 from mathutils import Vector, Matrix
 from .mesh import MB, TRS
 from . import materials as M
@@ -67,7 +68,7 @@ def orange():
     me = bpy.data.meshes.new("orange"); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=.05); [setattr(f,"smooth",True) for f in bm.faces]; bm.to_mesh(me); bm.free()
     m, n, p = M.new("orange", Base_Color=(.85,.22,.012,1), Roughness=.38, Subsurface_Weight=.08); g = n("ShaderNodeTexCoord"); ns = n("ShaderNodeTexNoise", {"Vector": g.outputs["Object"], "Scale": 160.0}); n.l.new(n("ShaderNodeBump", {"Strength": .25, "Distance": .002, "Height": ns.outputs[0]}).outputs[0], p.inputs["Normal"]); me.materials.append(m); return me
 
-def tube(L, r=.03): b = MB(); b.cyl((0,0,-L/2),(0,0,L/2),r,0,10); return b.mesh(f"tube{L:.2f}", [_m()["galv"]])
+def tube(L, r=.03, n=28): b = MB(); b.cyl((0,0,-L/2),(0,0,L/2),r,0,n); return b.mesh(f"tube{L:.2f}", [_m()["galv"]])
 def board(L=2.0): b = MB(); b.box((-L/2,-.115,-.02),(L/2,.115,.02),0); return b.mesh(f"board{L:.1f}", [M.pbr("scaffboard","brown_planks_05",1.0,tint=(.80,.60,.36),gain=1.35,rough=.85)])
 
 # ---- boats: bow towards +Y, waterline at z=0 ----
@@ -129,3 +130,13 @@ def rope(pts, r=.022, n=6, name="rope"):
     for i, p in enumerate(P):
         d = (P[min(i+1,len(P)-1)]-P[max(i-1,0)]).normalized(); a = d.cross(Vector((0,0,1))); a = a.normalized() if a.length > 1e-3 else Vector((1,0,0)); c = d.cross(a); R.append([p+(a*math.cos(6.2832*k/n)+c*math.sin(6.2832*k/n))*r for k in range(n)])
     b.loft(R, 0); return b.mesh(name, [_m()["rope"]])
+
+def clamped_tube(L, zs, r=.03):
+    """standard with couplers: a band round the tube, a jaw to the side and the bolt that squeezes it"""
+    m = _m(); t = tube(L); b = MB()
+    for i, z in enumerate(zs):
+        z = max(-L/2+.06, min(L/2-.06, z)); q = 1.5708*(i % 2)
+        b.cyl((0,0,z-.028), (0,0,z+.028), r+.012, 0, 12); c, s = math.cos(q), math.sin(q); R = Matrix.Translation((0,0,z)) @ Matrix.Rotation(q,4,"Z"); b.box((.02,-.03,-.03),(.10,.03,.03),0,"",R); b.cyl(tuple(R @ Vector((.055,-.075,0))), tuple(R @ Vector((.055,.06,0))), .009, 0, 6)
+    c = b.mesh("couplers", [M.plain("coupler",(.62,.42,.14),.38,.8)]); me = bpy.data.meshes.new(f"standard{L}"); g = bmesh.new(); g.from_mesh(t); n0 = len(g.faces); k = len(t.materials); g.from_mesh(c); g.faces.ensure_lookup_table()
+    for f in g.faces[n0:]: f.material_index = k
+    g.to_mesh(me); g.free(); [me.materials.append(x) for x in list(t.materials)+list(c.materials)]; return me

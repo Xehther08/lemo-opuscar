@@ -29,10 +29,10 @@ def shapes_of(L, S):
         _, l, w, h = V.SPEC[k]; add(f"car{i:02d}", V.mesh(S["lib"], k, c), sim.box_proxy("p", w, l, h, 0.0, (.80,h*.56)), Matrix.Translation((x,y,ground(x,y)+.004)) @ Matrix.Rotation(slope(y),4,"X") @ Matrix.Rotation(rng.uniform(-.012,.012),4,"Z"), MASS[k], "CONVEX_HULL", .70)
     # scaffold on the left, against a house, standing on the slope
     y0, y1, xi, xo = 38.9, 45.5, -8.05, -6.95; top = prof(y1)+.14; ys = np.linspace(y0, y1, 4); n = 0
-    def tube(a, b):
-        nonlocal n; a, b = Vector(a), Vector(b); d = b-a; me = P.tube(round(d.length,2)); pm = P.tube(round(d.length,2)); add(f"pipe{n:02d}", me, pm, Matrix.Translation((a+b)/2) @ d.to_track_quat("Z","Y").to_matrix().to_4x4(), 4.4*d.length, "CONVEX_HULL", .45); n += 1
+    def tube(a, b, clamps=None):
+        nonlocal n; a, b = Vector(a), Vector(b); d = b-a; me = P.clamped_tube(round(d.length,2), clamps) if clamps else P.tube(round(d.length,2)); pm = P.tube(round(d.length,2), n=10); add(f"pipe{n:02d}", me, pm, Matrix.Translation((a+b)/2) @ d.to_track_quat("Z","Y").to_matrix().to_4x4(), 4.4*d.length, "CONVEX_HULL", .45); n += 1
     for y in ys:
-        for x in (xi, xo): tube((x+rng.uniform(-.01,.01),y,prof(y)+.17),(x+rng.uniform(-.03,.03),y+rng.uniform(-.03,.03),top+6.9))
+        for x in (xi, xo): tube((x+rng.uniform(-.01,.01),y,prof(y)+.17),(x+rng.uniform(-.03,.03),y+rng.uniform(-.03,.03),top+6.9), [2.05*l-6.9+(top+6.9-prof(y)-.17)/2+q for l in (1,2,3) for q in (0,.064)])
     for l in range(1, 4):
         z = top+2.05*l
         for x, s in ((xi,-1),(xo,1)): tube((x-s*.066,y0-.4,z),(x-s*.066,y1+.4,z+.0))
@@ -145,7 +145,17 @@ def build(S):
     shot("A_arrive", 0, b["B1"], mix(G(3.5,104,17), G(.6,74,8.5)), mix((0,10,2), (0,6,0)), 27)
     shot("B1_street", b["B1"], b["B2"], mix(G(6.9,42.6,1.85), G(5.35,38.9,1.6)), mix(G(5.7,31,1.6), G(5.2,28,1.7)), 28)
     shot("B2_quay", b["B2"], b["C"], mix((10,-33,5.2), (7.0,-27.5,3.6)), mix((-.5,8,3.4), (0,10,3.8)), 27)
-    shot("C_scaffold", b["C"], b["D1"], mix(G(1.9,55.5,2.7), G(1.2,53.2,2.3)), mix(G(-6.6,42,4.3), G(-5.6,40,2.9)), 27)
+    zc = prof(45.5)+.14+2.05
+    o = shot("C1_clamps", b["C"], b["C2"], mix((-4.5,45.4,zc+.55), (-6.05,44.25,zc+.22)), mix((-7.0,42.4,zc+.35), (-6.95,43.2,zc+.02)), 38)
+    f = bpy.data.objects.new("focus", None); f.location = (-6.95,43.3,zc); K["cams"].objects.link(f); o.data.dof.use_dof = True; o.data.dof.focus_object = f; o.data.dof.aperture_fstop = 1.8
+    li = bpy.data.lights.new("fill", "AREA"); li.shape = "DISK"; li.size = 7; li.color = (1,.95,.88); fo = bpy.data.objects.new("fill", li); fo.visible_glossy = False; fo.location = (2.5,46,zc+4.5); fo.rotation_euler = (Vector((-7,42.5,zc))-fo.location).to_track_quat("-Z","Y").to_euler(); K["cams"].objects.link(fo)          # bounce for the shaded side, only while the scaffold is the subject
+    for fr_, en in ((1,0),(int(b["C"]*fps),0),(int(b["C"]*fps)+1,1000),(int(b["D1"]*fps),1000),(int(b["D1"]*fps)+1,0)): li.energy = en; li.keyframe_insert("energy", frame=fr_)
+    for ly in li.animation_data.action.layers:
+        for sp_ in ly.strips:
+            for cb in sp_.channelbags:
+                for fc in cb.fcurves:
+                    for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
+    shot("C2_collapse", b["C2"], b["D1"], mix(G(-1.6,33.2,1.5), G(-1.0,32.2,1.7)), mix(G(-6.4,42.4,4.4), G(-5.6,41,2.9)), 27)
     shot("D1_wide", b["D1"], b["D2"], mix(G(-.4,66,8.5), G(.2,59,7.0)), mix((0,18,1), (.4,10,0)), 29)
     shot("D2_track", b["D2"], b["E1"], lambda e, i: Vector((8.05-1.0*e, hero[i]+6.6-1.0*e, prof(hero[i]+6.0-1.0*e)+2.35-.35*e)), lambda e, i: Vector((4.6-.3*e, hero[i]-2.2, prof(max(-3,hero[i]-2.2))+.55)), 26)
     shot("E1_oncoming", b["E1"], b["E2"], mix((.7,-1.4,.75), (.3,-3.8,.62)), mix((.2,22,5.6), (0,14,3.3)), 34)
