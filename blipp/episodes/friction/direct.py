@@ -143,7 +143,7 @@ def build(S):
         keys.move(o, idx+1, Pc, Qc); mk = bpy.context.scene.timeline_markers.new(name, frame=i0+1); mk.camera = o; sh.append((name, i0, i1)); return o
     mix = lambda a, c: (lambda e, i: Vector(a).lerp(Vector(c), e)); G = lambda x, y, h: (x, y, prof(y)+h)
     shot("A_arrive", 0, b["B1"], mix(G(3.5,104,17), G(.6,74,8.5)), mix((0,10,2), (0,6,0)), 27)
-    shot("B1_street", b["B1"], b["B2"], mix(G(6.75,46.4,1.95), G(5.5,40.2,1.75)), mix(G(5.6,32,1.5), G(5.3,29,1.5)), 27)
+    shot("B1_street", b["B1"], b["B2"], mix(G(6.9,42.6,1.85), G(5.35,38.9,1.6)), mix(G(5.7,31,1.6), G(5.2,28,1.7)), 28)
     shot("B2_quay", b["B2"], b["C"], mix((10,-33,5.2), (7.0,-27.5,3.6)), mix((-.5,8,3.4), (0,10,3.8)), 27)
     shot("C_scaffold", b["C"], b["D1"], mix(G(1.9,55.5,2.7), G(1.2,53.2,2.3)), mix(G(-6.6,42,4.3), G(-5.6,40,2.9)), 27)
     shot("D1_wide", b["D1"], b["D2"], mix(G(-.4,66,8.5), G(.2,59,7.0)), mix((0,18,1), (.4,10,0)), 29)
