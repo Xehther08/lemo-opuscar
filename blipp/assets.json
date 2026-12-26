@@ -1,0 +1,331 @@
+[
+ {
+  "path": "models/cars__NormalCar1.glb",
+  "url": "https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/main/engine/cars__NormalCar1/cars__NormalCar1.glb",
+  "sha256": "b9925f3cb2331003b94db4a1249a5c0145049a0fa592fdccdb38cba921bf2a19",
+  "source": "Quaternius",
+  "licence": "CC0"
+ },
+ {
+  "path": "models/cars__NormalCar2.glb",
+  "url": "https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/main/engine/cars__NormalCar2/cars__NormalCar2.glb",
+  "sha256": "d2cc65f93cda8c3492825a5193a29e6742226aac7673b898d1d945f94705093f",
+  "source": "Quaternius",
+  "licence": "CC0"
+ },
+ {
+  "path": "models/cars__SUV.glb",
+  "url": "https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/main/engine/cars__SUV/cars__SUV.glb",
+  "sha256": "e3858eecf1770afec5e34bd4b291fc51ca75418483241c035e6641281d7ebb79",
+  "source": "Quaternius",
+  "licence": "CC0"
+ },
+ {
+  "path": "models/cars__SportsCar2.glb",
+  "url": "https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/main/engine/cars__SportsCar2/cars__SportsCar2.glb",
+  "sha256": "96f1ff1266039347ffb0b7b43e245cf27f2bb51a0c0c1973717c898560919858",
+  "source": "Quaternius",
+  "licence": "CC0"
+ },
+ {
+  "path": "models/cars__Taxi.glb",
+  "url": "https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/main/engine/cars__Taxi/cars__Taxi.glb",
+  "sha256": "619ba68a03d3d14322529bbfbdb6f41932ad8b07ea03cab5ccd95e56c53dd055",
+  "source": "Quaternius",
+  "licence": "CC0"
+ },
+ {
+  "path": "models/animatedmen__Smooth_Male_Casual.glb",
+  "url": "https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/main/engine/animatedmen__Smooth_Male_Casual/animatedmen__Smooth_Male_Casual.glb",
+  "sha256": "15e703bd7cd98cf4526e915f55fb8788f43aac24b4496adc58322aa68584b53c",
+  "source": "Quaternius",
+  "licence": "CC0"
+ },
+ {
+  "path": "models/animatedwoman__Animated-Woman_smooth.glb",
+  "url": "https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/main/engine/animatedwoman__Animated-Woman_smooth/animatedwoman__Animated-Woman_smooth.glb",
+  "sha256": "a653fc3ec64141d744bd6789f67aa2f9fc628c3c1d05ca581d8d1404a6207ee2",
+  "source": "Quaternius",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/aerial_grass_rock_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
+  "sha256": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/aerial_grass_rock_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.jpg",
+  "sha256": "1aa3e23bff453f152e089b9f83aa36b4901651e019f7e2ca01d5331a9bbbda78",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/aerial_grass_rock_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/aerial_grass_rock/aerial_grass_rock_rough_1k.jpg",
+  "sha256": "b9f3f76aba74007f708333c0dbe73c52eb83ea0c4187a13e2e994f888a25114a",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/asphalt_04_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/asphalt_04/asphalt_04_diff_1k.jpg",
+  "sha256": "837a78bb1e94864c221f847c85480484e953a9ee958772481dd2c501e18def2e",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/asphalt_04_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/asphalt_04/asphalt_04_nor_gl_1k.jpg",
+  "sha256": "18b91c2a6d83a8fbaa8d7fe84e80a66bd6451e4ec2774a09bf4429498c8f3912",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/asphalt_04_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/asphalt_04/asphalt_04_rough_1k.jpg",
+  "sha256": "0e91a8117a8ec8c89e210dcd680186e66058b92028e89a858cc2fbde4bbfe6da",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/bark_brown_02_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/bark_brown_02/bark_brown_02_diff_1k.jpg",
+  "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/bark_brown_02_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/bark_brown_02/bark_brown_02_nor_gl_1k.jpg",
+  "sha256": "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/bark_brown_02_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/bark_brown_02/bark_brown_02_rough_1k.jpg",
+  "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/brick_wall_006_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/brick_wall_006/brick_wall_006_diff_1k.jpg",
+  "sha256": "4af90c68ddaee080daaa41f3c3d974d47d7549fdf33014d756dd0d6d75622819",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/brick_wall_006_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/brick_wall_006/brick_wall_006_nor_gl_1k.jpg",
+  "sha256": "de73dbb74d1f686ea79f0d6d150af2aa73b95937cc019b9f37a2db60c4b8e074",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/brick_wall_006_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/brick_wall_006/brick_wall_006_rough_1k.jpg",
+  "sha256": "851da6fa14f89b810f17ef8898a53c2f316f0969f5d89a802439e4d41eaa8cc6",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/brown_planks_05_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/brown_planks_05/brown_planks_05_diff_1k.jpg",
+  "sha256": "2638ddb4b4ea9c3e7835a81cec9d2b41df30187aed6cf0cddee2e5042a39724a",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/brown_planks_05_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/brown_planks_05/brown_planks_05_nor_gl_1k.jpg",
+  "sha256": "e03e5caae3ac7e950bb639df83f9983a4e510cab695a9c93049536b98ad1b9f7",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/brown_planks_05_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/brown_planks_05/brown_planks_05_rough_1k.jpg",
+  "sha256": "9153152164e5a41cc7f890c6ca88af46ade75fc5e05b240bd2273c049c892f4f",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/clay_roof_tiles_02_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/clay_roof_tiles_02/clay_roof_tiles_02_diff_1k.jpg",
+  "sha256": "227a062b38b170e02c27eaa513dae45dc8bc893a62cbd8d0c08e2c32b381fc25",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/clay_roof_tiles_02_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_1k.jpg",
+  "sha256": "1548d3ebce335a4590d9e421556c4189a7b63852c793a568c71b9e533f8b62d5",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/clay_roof_tiles_02_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/clay_roof_tiles_02/clay_roof_tiles_02_rough_1k.jpg",
+  "sha256": "6d7596c4f3644ac50237381aeadf58f9b68a6dddeb66b6eef4f64462dcbbf82f",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/coast_sand_rocks_02_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/coast_sand_rocks_02/coast_sand_rocks_02_diff_1k.jpg",
+  "sha256": "78eae8ce6209f79417a15ba863fe828f983c22f7e63a9ee3ef504a0062a05ea9",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/coast_sand_rocks_02_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/coast_sand_rocks_02/coast_sand_rocks_02_nor_gl_1k.jpg",
+  "sha256": "52776374a8f64aaa8334a87ef8484048baa6f689428a9f8b812004871417ef3e",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/coast_sand_rocks_02_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/coast_sand_rocks_02/coast_sand_rocks_02_rough_1k.jpg",
+  "sha256": "02209fc6bb56673585fa29ab78f96651975317839292c31a96844ab7d90a413d",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/cobblestone_floor_08_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/cobblestone_floor_08/cobblestone_floor_08_diff_1k.jpg",
+  "sha256": "ec131f7a99a1e7f9df25d4725609c55a6dad1df487630685e9a66ecbf41ec33a",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/cobblestone_floor_08_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/cobblestone_floor_08/cobblestone_floor_08_nor_gl_1k.jpg",
+  "sha256": "26bfff70b266a4e86983814c7e56a9b48daf93cd34dcdc16a5db13e4fabcfbb6",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/cobblestone_floor_08_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/cobblestone_floor_08/cobblestone_floor_08_rough_1k.jpg",
+  "sha256": "f92bcaf897cd98bc3cf11e6409b3e42145e7d0f659eaaad8807dfb0c5d16afc6",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/concrete_pavers_02_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/concrete_pavers_02/concrete_pavers_02_diff_1k.jpg",
+  "sha256": "483c284c13153b8a8d010dbc58b4e52e65ad2525ddc69b3daf8722c70731730f",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/concrete_pavers_02_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/concrete_pavers_02/concrete_pavers_02_nor_gl_1k.jpg",
+  "sha256": "54eeb307a2f028134382b5e02d4d66b3272d10b8531e6f2b0d59fc466f560d67",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/concrete_pavers_02_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/concrete_pavers_02/concrete_pavers_02_rough_1k.jpg",
+  "sha256": "8faca37df4653cb093ffb14e8420e0052713f7295bcdc1c7eb91b72a71070378",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/rock_face_03_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/rock_face_03/rock_face_03_diff_1k.jpg",
+  "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/rock_face_03_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/rock_face_03/rock_face_03_nor_gl_1k.jpg",
+  "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/rock_face_03_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/rock_face_03/rock_face_03_rough_1k.jpg",
+  "sha256": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/stone_wall_04_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/stone_wall_04/stone_wall_04_diff_1k.jpg",
+  "sha256": "613f08ad506e0aba1cda2b78d2f46902902e928537708c5576ce728d26cf0309",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/stone_wall_04_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/stone_wall_04/stone_wall_04_nor_gl_1k.jpg",
+  "sha256": "2ec2de8ae3b2c3859a1f6498622130024a8e5c841a716d958d0dfdcf3d9d9dbf",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/stone_wall_04_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/stone_wall_04/stone_wall_04_rough_1k.jpg",
+  "sha256": "21f49bfa570e33749f5111ff3561a1511933b0a10843201f1d0c858550cc13f1",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/weathered_planks_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/weathered_planks/weathered_planks_diff_1k.jpg",
+  "sha256": "01c9a372cfd7a7bf471b59c2458ed3ccecc93448aebf7ba0cc5b3b5b6ed24349",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/weathered_planks_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/weathered_planks/weathered_planks_nor_gl_1k.jpg",
+  "sha256": "381d298f3194ec4961b04b4912b9b6efea4b2ff7b914dac57e24c8b6b0be6a25",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/weathered_planks_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/weathered_planks/weathered_planks_rough_1k.jpg",
+  "sha256": "a017728183597417a350d1846a5a46db9702ee6d472a21c5da2f23015d606aa3",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/white_plaster_02_diff_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/white_plaster_02/white_plaster_02_diff_1k.jpg",
+  "sha256": "a1ebbe091bd1ae93d2abd5de8d69f9003a8d0ee6532bcf9a87c2492c97051f23",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/white_plaster_02_nor_gl_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/white_plaster_02/white_plaster_02_nor_gl_1k.jpg",
+  "sha256": "eb572ca3630d5bfde72e2601b1f02412da23ca005cd19384dced8690be4cb783",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "textures/white_plaster_02_rough_1k.jpg",
+  "url": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/resolve/main/white_plaster_02/white_plaster_02_rough_1k.jpg",
+  "sha256": "4ff1fe957cd161b07f721fe6c28a9459c8c2e8ec65627a26c16e483a07c80d85",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "path": "sky/kloofendal_48d_partly_cloudy_puresky_8k.png",
+  "url": "https://huggingface.co/datasets/Azily/polyhaven_outdoor/resolve/main/kloofendal_48d_partly_cloudy_puresky_8k.png",
+  "sha256": "2bdd7abe32f1d2f7a626e0a6e45bb808313f29bd41d758eacbdba91560e93f04",
+  "source": "Poly Haven",
+  "licence": "CC0"
+ }
+]

@@ -1,0 +1,40 @@
+{
+  "slug": "friction",
+  "title": "What if friction disappeared for 5 seconds?",
+  "environment": "harbour_town",
+  "event": {"what": "contact friction", "start": 0.0, "duration": 5.0},
+  "fps": 24,
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "GQQpeRnV5mCWTgxKhGo5",
+    "voice_name": "Ryan - American Documentary Narrator",
+    "tempo": 1.1,
+    "model_id": "eleven_multilingual_v2",
+    "settings": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.25, "speed": 1.06},
+    "fallback": {"provider": "kokoro", "voice": "am_michael", "speed": 1.08}
+  },
+  "lines": [
+    {"id": "hook",     "text": "What if friction disappeared, for just five seconds?"},
+    {"id": "street",   "text": "This street drops one metre in every four. Parked cars, people, fruit stands. Friction is the only thing holding them here."},
+    {"id": "gone",     "text": "Friction: gone."},
+    {"id": "nothing",  "text": "For the first second, almost nothing happens."},
+    {"id": "slide",    "text": "Then the whole street starts to move. A taxi. A person. An orange. Without friction, weight doesn't matter. They all slide at exactly the same speed."},
+    {"id": "clamps",   "text": "Scaffolding is just steel pipes, squeezed together by clamps. The clamps let go."},
+    {"id": "brakes",   "text": "Brakes do nothing. In five seconds, parked cars pass forty kilometres an hour. And this street ends in the sea."},
+    {"id": "back",     "text": "Friction's back. But the speed doesn't disappear with it."},
+    {"id": "bite",     "text": "The tyres finally bite. For some of them, too late."},
+    {"id": "leaving",  "text": "Twelve minutes later, everyone is looking at the wrong thing. The harbour is leaving."},
+    {"id": "knot",     "text": "A knot is nothing but friction. Five seconds without it, and every mooring line slipped loose."},
+    {"id": "shoes",    "text": "Check your shoes."}
+  ],
+  "science": {
+    "assumption": "Only dry contact friction vanishes. Gravity, air drag and water drag keep working. Masonry stays up because gravity and geometry hold it.",
+    "facts": [
+      "On a frictionless slope every object accelerates at g*sin(angle), whatever its mass: 2.38 m/s2 on a 25% grade, so 11.9 m/s (43 km/h) and 29.7 m after 5 s.",
+      "Tube-and-coupler scaffolding carries load through friction grip in its clamps.",
+      "Knots and hitches hold by friction between the rope's own turns (capstan effect).",
+      "When friction returns, a car at speed v on a 25% slope with tyre grip 0.7 needs v^2 / (2*g*(0.7*cos-sin)) metres to stop: about 17 m from 43 km/h."
+    ],
+    "fiction": ["Friction vanishing at all.", "All mooring lines slipping within five seconds."]
+  }
+}
