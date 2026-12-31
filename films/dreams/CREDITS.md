@@ -1,0 +1,4 @@
+- Engine: zach-d-films skill (three.js, MIT), from the freellmapi repo, branch claude/jolly-dirac-l6icrf
+- Voice: ElevenLabs stock voice "Will" (ElevenLabs terms apply)
+- Font: Montserrat (SIL Open Font License)
+- Characters, props, music and sound effects: generated in code for this film
