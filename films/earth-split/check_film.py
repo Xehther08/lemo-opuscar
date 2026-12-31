@@ -20,4 +20,7 @@ t('no black frames inside the film',M[12:1052].min()>3,'darkest %.1f at f%d'%(M[
 med=np.array([np.median(D[max(0,i-6):i+7]) for i in range(n)]);J=[i for i in range(2,n-2) if D[i]>4*med[i]+3];print('jumps at',[(i,round(i/24,2),round(float(D[i]),1)) for i in J])
 for k in range(0,len(S),30):
     q=S[k:k+30]+[np.zeros_like(S[0])]*(30-len(S[k:k+30]));cv2.imwrite(f'out/sheet_{k//30}.jpg',np.vstack([np.hstack(q[i:i+10]) for i in(0,10,20)]),[1,88])
+import os
+if os.path.exists('out/film/p0960.png'):                 # levels: a second full->limited range conversion lifts the blacks to about 17
+    c=cv2.VideoCapture(f);c.set(cv2.CAP_PROP_POS_FRAMES,960);b=c.read()[1].astype(float);a=cv2.imread('out/film/p0960.png').astype(float);t('levels match the rendered frame',abs(np.percentile(a,5)-np.percentile(b,5))<4 and abs(a.mean()-b.mean())<3,'mean %.1f / %.1f'%(a.mean(),b.mean()))
 sys.exit(0 if ok else 1)
