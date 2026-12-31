@@ -18,12 +18,14 @@ python3 -m blipp still friction --quality preview --times 5,21.5,43
 | `build` | builds the town, bakes the physics, keys everything on one clock | `scene.blend`, `bake.npz`, `report.json` |
 | `still` / `render` | frames; an interrupted render resumes where it stopped | `stills/`, `frames_<quality>/` |
 | `audio` | speech, effects placed by the simulation, music, loudness | `mix.wav` |
+| `gfx` | optional labels and counters (HyperFrames), from `graphics` in `episode.json`; format in `gfx.py` | `gfx.mov` |
 | `assemble` | overlay drawn at 1080×1920, encode | `<episode>.mp4` |
 | `check` | inspects the finished file | `check.json` |
+| `deliver` | TikTok and Shorts copies (ffmpeg-skill), after `check` passes | `<episode>_tiktok.mp4`, `_shorts.mp4` |
 
 After changing which loose objects exist, or the physics itself, delete `bake.npz` so it is baked again.
 
-**Needs:** Blender 5.0 (`blender` on the path, or `BLENDER=…`), FFmpeg, the Inter fonts, Python 3.11+ with numpy, scipy, pillow and soundfile. ElevenLabs reads `ELEVENLABS_API_KEY`.
+**Needs:** Node 22+ for `gfx` and `deliver` (both fetch a pinned package with `npx` on first use); Blender 5.0 (`blender` on the path, or `BLENDER=…`), FFmpeg, the Inter fonts, Python 3.11+ with numpy, scipy, pillow and soundfile. ElevenLabs reads `ELEVENLABS_API_KEY`.
 
 **Quality:** `draft` 324×576, 4 samples. `preview` 389×691, 8 samples. `final` 724×1286, 6 samples, denoised, with motion blur, then upscaled to 1080×1920; the overlay is drawn after upscaling. On 4 CPU cores the final takes roughly 12 s a frame. On a GPU machine, raise it with `--pct 100 --spp 64`.
 

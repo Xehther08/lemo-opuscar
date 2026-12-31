@@ -1,5 +1,5 @@
 """Blipp Stories pipeline.   python3 -m blipp <step> <episode> [options]
-steps: assets  voice  plan  build  still  preview  render  audio  assemble  check  all"""
+steps: assets  voice  plan  build  still  preview  render  audio  gfx  assemble  check  deliver  all"""
 import argparse, importlib, json, os, subprocess, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,11 +35,15 @@ def do_render(a):
 def do_preview(a): a.quality = "preview"; do_render(a)
 def do_audio(a):
     e, ep, w, _ = ctx(a); importlib.import_module(f"blipp.episodes.{a.episode}.sound").make(ep, w)
+def do_gfx(a):
+    from . import gfx; e, ep, w, _ = ctx(a); gfx.make(ep, w)
 def do_assemble(a):
     from . import assemble; e, ep, w, _ = ctx(a); assemble.make(ep, w, a.quality, a.step)
 def do_check(a):
-    from . import check; e, ep, w, _ = ctx(a); sys.exit(0 if check.run(ep, w, a.quality, a.step) else 1)
-def do_all(a): [f(a) for f in (do_assets, do_voice, do_plan, do_build, do_render, do_audio, do_assemble, do_check)]
+    from . import check; e, ep, w, _ = ctx(a); check.run(ep, w, a.quality, a.step) or sys.exit(1)
+def do_deliver(a):
+    from . import deliver; e, ep, w, _ = ctx(a); deliver.make(ep, w, a.quality)
+def do_all(a): [f(a) for f in (do_assets, do_voice, do_plan, do_build, do_render, do_audio, do_gfx, do_assemble, do_check, do_deliver)]
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("cmd", metavar="step", choices=[k[3:] for k in dict(globals()) if k.startswith("do_")]); p.add_argument("episode")
