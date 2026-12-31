@@ -8,10 +8,10 @@ $PY textures.py
 [ -f out/geo.npz ] || $PY gen_geo.py
 [ -f tex/flow.exr ] || $PY bake.py
 sh render.sh a & A=$!; sh render.sh b; wait $A
-$PY post.py --frames 0:1068
+$PY post.py --frames 0:1068 --out out/final
 $PY timeline.py
 $PY mix.py
-ffmpeg -v error -y -framerate 24 -i out/png/p%04d.png -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
+ffmpeg -v error -y -framerate 24 -i out/final/p%04d.png -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
   -c:v libx264 -preset slow -crf 14 -movflags +faststart out/video.mp4
 LEMO_COLOR=bt709 sh ../../core/render/mux.sh out/video.mp4 out/mix.wav earth-split.mp4 24 0
 $PY check_film.py earth-split.mp4

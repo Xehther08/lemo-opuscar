@@ -30,7 +30,7 @@ LAY=[(21.6,27.5,'MANTLE','35 \u2013 2,890 km deep','Solid rock that slowly flows
 def draw(t):
     C=np.zeros((H,W,4),np.float32)
     if t<5.1:                                             # title, broken along a jagged diagonal on the word "split"
-        op=fade(t,.25,5.0,.5,.4);a=txt('WHAT IF','barlow-condensed-500',64,16.);b=txt('EARTH SPLIT\nIN HALF?','barlow-condensed-600',186,2.,lh=.98)
+        op=fade(t,-.05,5.0,.3,.4);a=txt('WHAT IF','barlow-condensed-500',64,16.);b=txt('EARTH SPLIT\nIN HALF?','barlow-condensed-600',186,2.,lh=.98)
         put(C,a,(W-a.shape[1])/2,262,op=op*.92);h,w=b.shape;k=float(ss(1.45,1.75,t))*8+float(ss(1.6,5.0,t))*10
         xs=np.arange(w);rng=np.random.default_rng(3);jag=np.interp(xs,np.linspace(0,w,15),rng.normal(0,15,15));ln=h*.56-(xs-w/2)*.16+jag;m=np.clip(ln[None]-np.arange(h)[:,None]+.5,0,1).astype(np.float32)
         x=(W-w)/2;put(C,b*m,x+k*.35,338-k,op=op,sh=.35);put(C,b*(1-m),x-k*.35,338+k,op=op,sh=.35)

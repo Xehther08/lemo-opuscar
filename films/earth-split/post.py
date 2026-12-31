@@ -175,7 +175,7 @@ def frame(n,src,scale=1.):
     if t>=19: ex*=1+2.6*math.exp(-(t-19)*6.5)
     if 34.3<t<35.2: ex*=1+7*K.ss(34.35,35.2,t)**2.2;rgb+=.55*K.ss(34.5,35.2,t)**3*np.float32([1,.72,.42])
     if 35.2<=t<37: k_=(1-K.ss(35.2,36.5,t))**2;ex*=1+3.0*k_;rgb+=.55*k_*np.float32([1,.72,.42])
-    if t<.35: ex*=K.ss(-.05,.35,t)
+    if t<.3: ex*=K.ss(-.15,.3,t)
     if t>43.9: ex*=1-K.ss(43.9,44.46,t)
     if 23<t<35.2: ex*=.92
     yy,xx=np.mgrid[0:h,0:w].astype(np.float32);v=((xx/w-.5)/.62)**2*.55+((yy/h-.5)/.62)**2;rgb*=(ex*(1-.30*np.clip(v,0,1)**1.4))[...,None]
