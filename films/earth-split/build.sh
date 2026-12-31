@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild the film from source: sh build.sh   (needs blender >= 5.0, ffmpeg and the library's .venv; about 3 h on 4 CPU cores)
+# Rebuild the film from source: sh build.sh   (needs blender >= 5.0, ffmpeg and the library's .venv; about 4 h on 4 CPU cores and 8 GB of free memory)
 # Every step skips work that is already done, so it can be stopped and restarted.
 set -e
 cd "$(dirname "$0")"; PY=../../.venv/bin/python
@@ -7,7 +7,7 @@ $PY physics_check.py
 $PY textures.py
 [ -f out/geo.npz ] || $PY gen_geo.py
 [ -f tex/flow.exr ] || $PY bake.py
-sh render.sh a & A=$!; sh render.sh b; wait $A
+sh render.sh a; sh render.sh b
 $PY post.py --frames 0:1068 --out out/film
 $PY timeline.py
 $PY mix.py

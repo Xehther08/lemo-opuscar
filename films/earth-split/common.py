@@ -25,7 +25,7 @@ def W(t):
     ax=_R0@np.array([0,0,1.]);return rot([0,1,0],math.radians(-8))@rot(ax,spin(t))@_R0@S2E
 def gap(t):
     if t<19: return 0.
-    g=.10*(1-math.exp(-(t-19)*5))+.92*ease(19.0,25.5,t)**.8+.06*ss(25,35,t)
+    g=max(.004,.10*(1-math.exp(-(t-19)*5))+.92*ease(19.0,25.5,t)**.8+.06*ss(25,35,t))   # never exactly 0: coincident atmosphere shells flicker
     if t>=35.2: u=(t-35.2)/9.3; g=1.12-.30*u**2.2
     return g
 def tilt(t): return min(.30,.27*gap(t))
