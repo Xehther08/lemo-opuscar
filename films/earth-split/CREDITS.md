@@ -10,7 +10,7 @@
 | City lights | `globe-threejs` 3.0.1 (npm) | MIT |
 | Moon surface | Solar System Scope, 2k Moon texture (solarsystemscope.com/textures), via npm `satviz` 0.5.1. Colours graded | CC BY 4.0, attribution required |
 | Typefaces | Barlow, Barlow Condensed, The Barlow Project Authors | SIL Open Font License 1.1 (`fonts/OFL-Barlow.txt`) |
-| Narration | ElevenLabs, voice "David - Deep, Cinematic, Documentary" (AI-generated voice) | Terms of the ElevenLabs account it was made with |
+| Narration | ElevenLabs, voice "Aiden - The Everyday Guy" (AI-generated voice) | Terms of the ElevenLabs account it was made with |
 | Music, most sound effects | ElevenLabs Music and Sound Effects (AI-generated) | Terms of the ElevenLabs account they were made with |
 | Whooshes | `core/audio/sfx.py` of the Lemo-Opuscar library | See the library's LICENSE |
 | Rendering | Blender 5.0.1 (Cycles) | GPL; does not apply to rendered output |
