@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild the film from source: sh build.sh (needs blender >= 5.0, ffmpeg >= 7 ; about 4 h on 4 CPU cores and 8 GB of free memory)
+# Rebuild the film from source: sh build.sh (needs blender >= 5.0, ffmpeg >= 7 and the library's .venv; about 4 h on 4 CPU cores and 8 GB of free memory)
 # Every step skips work that is already done, so it can be stopped and restarted.
 set -e
 cd "$(dirname "$0")"; PY=../../.venv/bin/python
