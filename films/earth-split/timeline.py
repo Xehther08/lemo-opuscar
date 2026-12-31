@@ -24,6 +24,7 @@ def cues():
     for i,x in enumerate(c):
         lim=c[i+1][0]-.04 if i+1<len(c) else 44.3
         x[0]-=.05; x[1]=min(lim,max(x[1]+.6,x[0]+1.8))
+        if x[0]<35.2<x[1]: x[1]=35.7                        # gone before the white-out at the 35.2 s cut clears
     return c
 if __name__=='__main__':
     f=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t%3600//60,t%60,round(t%1*1000)%1000)

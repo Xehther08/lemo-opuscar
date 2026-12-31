@@ -26,7 +26,7 @@ def put(C,a,x,y,col=(1,1,1),op=1.,sh=.55):
     for al,c in ((s,(0,0,0)),(m,col)):
         R*=(1-al)[...,None];R[...,:3]+=al[...,None]*np.float32(c);R[...,3]+=al
 def fade(t,a,b,i=.35,o=.35): return float(ss(a,a+i,t)*(1-ss(b-o,b,t)))
-def ink(t): return float(ss(34.74,34.93,t)) if t<35.6 else 0.      # white-out at the 35.2 s cut: the subtitle turns dark instead of getting a shadow
+def ink(t): return float(ss(34.74,34.93,t)) if t<35.9 else 0.      # white-out at the 35.2 s cut: the subtitle turns dark instead of getting a shadow
 LAY=[(21.6,27.5,'MANTLE','35 \u2013 2,890 km deep','Solid rock that slowly flows'),(27.95,30.9,'OUTER CORE','2,890 \u2013 5,150 km deep','Liquid iron, 4,000\u20135,000 \u00b0C'),(31.15,35.05,'INNER CORE','5,150 \u2013 6,371 km deep','Solid iron, about 5,200 \u00b0C')]
 def draw(t):
     C=np.zeros((H,W,4),np.float32)
