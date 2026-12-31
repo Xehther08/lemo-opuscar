@@ -28,6 +28,15 @@ Four tasks: fix a planted bug, find a fault in a render log, add a small functio
 | Chisle + Ponytail | +13% | +43% | +10% | 24/24 |
 | Caveman + Ponytail | +49% | +59% | +3% | 24/24 |
 
+## Opus 5.6, Chisle against no tool (3 runs per task)
+
+| Effort | Cost | Context tokens | Output tokens | Correct (without / with) |
+|---|---:|---:|---:|---|
+| medium | -18% | +11% | -20% | 12/12, 12/12 |
+| high | -38% | -8% | -27% | 12/12, 12/12 |
+
+48 runs, $3.82 at list price.
+
 ## Fixed outputs (12 real outputs, 55,779 tokens, no model)
 
 | Tool | Tokens removed | Key facts lost |
