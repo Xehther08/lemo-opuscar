@@ -184,7 +184,7 @@ def frame(n,src,scale=1.):
     y=aces(rgb.astype(np.float32)*1.42);y=np.where(y<=.0031308,12.92*y,1.055*np.maximum(y,1e-8)**(1/2.4)-.055)
     lu=y@np.float32([.2126,.7152,.0722]);y=y+(1-lu[...,None])**3*np.float32([-.004,.000,.007]);g=np.random.default_rng(n).normal(0,1,(h,w)).astype(np.float32);g=cv2.GaussianBlur(g,(0,0),.7)*1.6
     y+=g[...,None]*(.011*(1-.55*lu)+.002)[...,None]
-    lb=cv2.GaussianBlur(cv2.resize((y@np.float32([.2126,.7152,.0722])).astype(np.float32),(27,48),interpolation=cv2.INTER_AREA),(0,0),1.2);lb=cv2.resize(lb,(w,h),interpolation=cv2.INTER_CUBIC);C=titles.draw(t);sc=max([titles.fade(t,a,b) for a,b,*_ in titles.LAY]+[0]);dm=sc*np.clip(1-np.abs(yy/h-.155)/.13,0,1)*np.clip(1.25-xx/w*1.2,0,1)+max([titles.fade(t,a,b,.12,.12) for a,b,_ in titles.T.cues()]+[0])*np.exp(-((yy/h-.781)/.042)**2-((xx/w-.5)/.42)**4)*np.clip((lb-.25)/.35,0,1);y*=1-dm[...,None]*np.float32([.36,.46,.56])
+    lb=cv2.GaussianBlur(cv2.resize((y@np.float32([.2126,.7152,.0722])).astype(np.float32),(27,48),interpolation=cv2.INTER_AREA),(0,0),1.2);lb=cv2.resize(lb,(w,h),interpolation=cv2.INTER_CUBIC);C=titles.draw(t);sc=max([titles.fade(t,a,b) for a,b,*_ in titles.LAY]+[0]);dm=sc*np.clip(1-np.abs(yy/h-.155)/.13,0,1)*np.clip(1.25-xx/w*1.2,0,1)+max([titles.fade(t,a,b,.12,.12) for a,b,_ in titles.T.cues()]+[0])*(1-titles.ink(t))*np.exp(-((yy/h-.781)/.042)**2-((xx/w-.5)/.42)**4)*np.clip((lb-.25)/.35,0,1);y*=1-dm[...,None]*np.float32([.36,.46,.56])
     if scale!=1: C=cv2.resize(C,(w,h),interpolation=cv2.INTER_AREA)
     y=y*(1-C[...,3:4])+C[...,:3];return (np.clip(y,0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':

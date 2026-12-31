@@ -26,6 +26,7 @@ def put(C,a,x,y,col=(1,1,1),op=1.,sh=.55):
     for al,c in ((s,(0,0,0)),(m,col)):
         R*=(1-al)[...,None];R[...,:3]+=al[...,None]*np.float32(c);R[...,3]+=al
 def fade(t,a,b,i=.35,o=.35): return float(ss(a,a+i,t)*(1-ss(b-o,b,t)))
+def ink(t): return float(ss(34.74,34.93,t)) if t<35.6 else 0.      # white-out at the 35.2 s cut: the subtitle turns dark instead of getting a shadow
 LAY=[(21.6,27.5,'MANTLE','35 \u2013 2,890 km deep','Solid rock that slowly flows'),(27.95,30.9,'OUTER CORE','2,890 \u2013 5,150 km deep','Liquid iron, 4,000\u20135,000 \u00b0C'),(31.15,35.05,'INNER CORE','5,150 \u2013 6,371 km deep','Solid iron, about 5,200 \u00b0C')]
 def draw(t):
     C=np.zeros((H,W,4),np.float32)
@@ -46,5 +47,5 @@ def draw(t):
             y=196+16*(1-float(ss(a,a+.5,t)));A=txt(n,'barlow-condensed-600',104,3.,'l');put(C,A,64,y,op=o);put(C,txt(d1,'barlow-500',38,0,'l'),64,y+124,op=o*.95);put(C,txt(d2,'barlow-500',38,0,'l'),64,y+172,op=o*.95)
     for a,b,s in T.cues():
         o=fade(t,a,b,.12,.12)
-        if o>0: A=txt(s,'barlow-600',50,.2,lh=1.2);put(C,A,(W-A.shape[1])/2,1500-A.shape[0]/2,op=o,sh=.8)
+        if o>0: A=txt(s,'barlow-600',50,.2,lh=1.2);k=ink(t);put(C,A,(W-A.shape[1])/2,1500-A.shape[0]/2,tuple(1-k*(1-c) for c in (.17,.07,.03)),o,.8*(1-k))
     return C
