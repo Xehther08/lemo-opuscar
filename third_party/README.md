@@ -3,6 +3,7 @@
 | Tool | Use | How |
 |---|---|---|
 | Chisle | Lower context and output | **On** for this repository: `.claude/rules/chisle.md` and a Bash output hook in `.claude/settings.json` |
+| Ponytail | Smaller code changes and reviews, on demand | Type `/ponytail` or `/ponytail-review`; not loaded otherwise |
 | HyperFrames | Labels, counters and charts over Blender footage | `HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes@0.10.83 render <dir> --format mov` |
 | ffmpeg-skill | TikTok and Shorts versions, titles, loudness | `npx ffmpeg-skill edit in.mp4 -o out.mp4 --for tiktok` |
 | rea-video | Study the pacing of reference videos | `rea-video decompose ref.mp4 -o out --lang en --no-stems` |
