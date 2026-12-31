@@ -1,0 +1,21 @@
+#define RS(a,b,x) (1-smoothstep(b,a,x))   // falling smoothstep: 1 below b, 0 above a
+shader atmo(float side=1, float cut=0, vector sun=0, float dens=1, output closure color Out=0)
+{
+  point Po=transform("object",P); vector Io=-normalize(transform("object",I)); color add=0;
+  if(!backfacing()){
+    vector p0=(vector)Po*1.05; float b2=dot(p0,p0)-pow(dot(p0,Io),2); float b=sqrt(max(b2,0));
+    vector pt=p0-Io*dot(p0,Io); float lim=1;
+    if(b<1) { pt=p0+Io*(-dot(p0,Io)-sqrt(1-b2)); }
+    vector n=normalize(pt); float mu=dot(normalize(transform("object","world",n)),sun);
+    if(cut>0) lim=smoothstep(-.02,.10,n[2]*side);
+    float alt=max(b-1,0); float fade=RS(.049,.022,alt);
+    float dl=(b>1)?exp(-alt/.0105):.42*pow(b,12);
+    float dayf=smoothstep(-.20,.32,mu);
+    color c=mix(color(1.0,.36,.10),color(.16,.40,1.0),smoothstep(-.10,.24,mu));
+    c=mix(c,color(.55,.78,1.0),.45*exp(-alt/.0036)*smoothstep(.05,.5,mu)*(b>1));
+    add=c*dl*dayf*1.25*fade; 
+    if(b>1) add+=color(.10,.30,.14)*exp(-pow((alt-.017)/.003,2))*.030*fade;   // airglow
+    add*=lim*dens;
+  }
+  Out=transparent()+add*emission();
+}

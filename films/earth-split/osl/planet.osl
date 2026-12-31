@@ -1,0 +1,50 @@
+#define TX(f,s,t) (color)texture(f,s,t,"swrap","periodic","twrap","clamp")
+shader planet(string dir="", string crk="", float T=0, float tim=0, float cut=0, float haze=1, vector r0=0, vector r1=0, vector r2=0, vector sun=0,
+  output closure color Out=0)
+{
+  point Po=transform("object",P); vector d=normalize((vector)Po);
+  vector e=vector(dot(r0,d),dot(r1,d),dot(r2,d));                 // Earth coordinates
+  float s=atan2(e[1],e[0])/M_2PI+.5, t=acos(clamp(e[2],-1,1))/M_PI;
+  color day=pow(TX(concat(dir,"day.tif"),s,t),2.2);
+  float oc=(float)texture(concat(dir,"ocean.tif"),s,t,"swrap","periodic");
+  float topo=(float)texture(concat(dir,"topo.tif"),s,t,"swrap","periodic");
+  float cs=s+tim*.00035+.006*(float)noise("perlin",e*3+vector(0,0,tim*.01));
+  float cl=(float)texture(concat(dir,"cloud.tif"),cs,t,"swrap","periodic");
+  float wisp=.5+.5*(float)noise("perlin",e*55)+.35*(float)noise("perlin",e*140);
+  cl=clamp(cl*(.72+.56*wisp),0,1);
+  float csh=(float)texture(concat(dir,"cloud.tif"),cs+.0018,t-.0012,"swrap","periodic");
+  float lum=luminance(day);
+  float fine=(float)noise("perlin",e*90)*.5+(float)noise("perlin",e*230)*.35;
+  color land=mix(color(lum),day,1.12)*1.25*(1+.22*fine);
+  color sea=mix(color(.0035,.012,.034),day*color(.45,.75,1.0),.32);
+  color base=mix(land,sea,oc);
+  color ck=(color)texture(crk,s,t,"swrap","periodic");
+  float q=ck[0], open=smoothstep(0,.11,T-ck[1]), hw=open*(.55+.45*ck[2]);
+  float rough_q=20,in=0,hot=0,scorch=0,halo=0,var=1,plates=0;
+  if(hw>.01 && q<9){   // only near an open fissure
+  rough_q=q*(1+.35*(float)noise("perlin",e*70)+.25*(float)noise("perlin",e*160));
+  in=(hw>.01)?1-smoothstep(hw*.55,hw*1.0,rough_q):0;
+  hot=(hw>.01)?1-smoothstep(0,hw*.75,rough_q):0;
+  scorch=(hw>.01)?1-smoothstep(hw*.8,hw*(3.2+1.2*wisp),rough_q):0;
+  halo=(hw>.01)?exp(-rough_q/(hw*2.6+.001))*open:0;
+  var=.35+.95*smoothstep(-.35,.6,(float)noise("perlin",e*22+vector(0,0,tim*.25))+.5*(float)noise("perlin",e*60-vector(tim*.3,0,0)));
+  plates=smoothstep(.02,.30,(float)noise("perlin",e*85+vector(0,tim*.12,0))+.55*(float)noise("perlin",e*210)+.12)*(1-.55*smoothstep(.75,1,hot)); }
+  base=mix(base,base*color(.16,.11,.09),scorch*.85); cl*=1-scorch*.8;
+  base*=1-.55*csh*(1-cl);
+  // relief: topography, fine terrain, fissure walls
+  float hgt=.010*topo*(1-oc)+.0011*fine*(1-oc)+.0030*cl*wisp-.012*in*(1-hot)-.0035*scorch*(1+fine);
+  normal Nn=normalize(calculatenormal(P+N*hgt)); if(dot(Nn,I)<0) Nn=N; Nn=normalize(mix(Nn,N,.15));
+  vector V=I; float cv=clamp(dot(normalize((vector)transform("object","world",(vector)d)),V),0,1);
+  float mu=dot(normalize((vector)transform("object","world",(vector)d)),sun), dayf=smoothstep(-.12,.35,mu);
+  color hz=mix(color(.95,.42,.16),color(.20,.42,1.0),smoothstep(-.02,.30,mu));
+  float hza=pow(1-cv,2.6)*.55+.035;
+  color night=pow(TX(concat(dir,"night.tif"),s,t),2.2); float nl=max(0,luminance(night)-.018);
+  float dark=(1-smoothstep(-.16,.03,mu))*(1-cl*.75)*(1-smoothstep(0,.35,open*(scorch+.4)));
+  float grain=0; if(dark*nl>.001) grain=pow(clamp(.5+.9*(float)noise("perlin",e*420)+.6*(float)noise("perlin",e*980),0,1),1.6);
+  color lights=pow(nl,1.25)*mix(color(1,.50,.18),color(1,.80,.55),smoothstep(.1,.6,nl))*2.3*(.10+1.7*grain)*dark*(1-.6*smoothstep(.2,1.2,T));
+  color lava=mix(color(1.,.10,.012),color(1.,.42,.09),hot)*(in*.8+hot*5.2)*var*(1-.82*plates);
+  color cloudc=color(.86,.88,.90);
+  Out=(mix(base,cloudc,cl)*(1-in)*(1-hza*.6*dayf))*diffuse(Nn);
+  Out+=oc*(1-cl)*(1-in)*(1-scorch)*(.022+.35*pow(1-cv,5))*microfacet("ggx",N,.33,1.33,0);
+  Out+=(lights+lava+color(1,.16,.03)*halo*.16*var+hz*hza*dayf*.62*haze)*emission();
+}

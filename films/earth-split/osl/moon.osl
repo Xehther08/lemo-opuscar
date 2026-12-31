@@ -1,0 +1,3 @@
+shader moon(string f="", output closure color Out=0){vector d=normalize((vector)transform("object",P));
+ color c=pow((color)texture(f,atan2(d[1],d[0])/M_2PI+.5,acos(d[2])/M_PI),2.2); float n=(float)noise("perlin",d*60)+.5*(float)noise("perlin",d*140);
+ normal Nn=normalize(calculatenormal(P+N*(.006*luminance(c)+.0009*n)*.27)); Out=c*.75*diffuse(Nn);}

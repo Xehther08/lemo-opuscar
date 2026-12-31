@@ -1,0 +1,9 @@
+shader rock(float heat=0, float tim=0, output closure color Out=0)
+{
+  point p=transform("object",P); float n=(float)noise("perlin",p*2.2)+.5*(float)noise("perlin",p*5)+.3*(float)noise("perlin",p*13);
+  float vn=pow(1-abs((float)noise("perlin",p*1.5+3)),12)+.5*pow(1-abs((float)noise("perlin",p*3.7)),12);
+  color base=mix(color(.045,.038,.034),color(.16,.12,.09),clamp(.5+n*.6,0,1));
+  float g=vn*heat*1.7+max(0,heat-.55)*(.6+.5*n);
+  normal Nn=normalize(calculatenormal(P+N*(n*.10-.10*vn)*length(transform("object","world",vector(1,0,0))))); if(dot(Nn,I)<0) Nn=N;
+  Out=base*diffuse(Nn)+mix(color(1,.09,.012),color(1,.42,.08),smoothstep(.2,1.4,g))*g*2.6*emission();
+}
