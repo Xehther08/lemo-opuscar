@@ -1,0 +1,32 @@
+#define RS(a,b,x) (1-smoothstep(b,a,x))   // falling smoothstep: 1 below b, 0 above a
+#define PN(q) (float)noise("perlin",q)
+shader core(string dir="", float melt=1, float tim=0, output closure color Out=0)
+{
+  point p=transform("object",P); float r=length((vector)p); float px=p[0], py=p[1];
+  color base; color em=0; float h=0,rough=.6,spec=.02; float RI=.1915,RO=.5462,RU=.895,RC=.984;
+  if(r>RO-.004){
+    color k0=(color)texture(concat(dir,"rock.exr"),px/2.12+.5+p[2]*.23,py/2.12+.5+p[2]*.17,"wrap","clamp");
+    float n3=PN(p*260)+.5*PN(p*610); float tone=k0[1]+.16*n3, gl=k0[0], rj=r+.012*(k0[1]-.5);
+    h=k0[2]+.0010*n3;
+    if(rj>RC){                                     // crust: strata
+      float st=.5+.5*sin(r*900+tone*16); base=mix(color(.16,.115,.08),color(.30,.24,.18),st)*(.25+tone*1.1); em=color(1,.20,.03)*gl*1.2*melt; }
+    else {                                         // mantle: solid rock, melting along fractures
+      float k=clamp((RC-rj)/(RC-RO),0,1), up=RS(RU+.012,RU-.012,rj);
+      base=mix(color(.135,.128,.088),color(.115,.050,.032),up)*(.05+1.45*tone)*(1-.6*smoothstep(.2,1,gl));
+      gl*=(.75+.5*smoothstep(-.4,.5,PN(p*9+vector(0,0,tim*.6))))*(1+.5*n3);
+      em=mix(color(1,.075,.008),color(1,.36,.06),smoothstep(.2,1.9,gl))*gl*(.50+1.7*k)*(.25+.75*melt)+color(1,.05,.008)*(.012+.16*k*k*up)*tone*2;
+      em+=color(1,.42,.10)*1.1*exp(-pow((rj-RO-.004)/.0045,2)); }
+  }
+  else if(r>RI+.0015){                             // outer core: liquid iron, slowly convecting
+    float k=(RO-r)/(RO-RI); vector sw=(vector)noise("perlin",p*3.2+vector(0,0,tim*.10)); float u=px*.62+sw[0]*.055, w=py*.62+sw[1]*.055;
+    color f1=(color)texture(concat(dir,"flow.exr"),u+tim*.0045,w-tim*.003,"wrap","periodic"), f2=(color)texture(concat(dir,"flow.exr"),u*2.3-tim*.007+.37,w*2.3+tim*.005,"wrap","periodic");
+    float heat=.26+.50*k+.40*f1[0]+.62*f1[1]+.30*f2[1]+.16*f2[0], skin=RS(.92,.36,heat+.10*f2[2]);
+    em=mix(color(1,.10,.008),color(1,.38,.055),smoothstep(.45,1.55,heat))*(.10+.66*heat*heat)*(1-.94*skin)*(.75+.7*k);
+    base=color(.045,.022,.014); rough=.34; spec=.06; h=.0030*f1[0]+.0013*f2[0]; }
+  else {                                           // inner core: solid iron
+    float cr=pow(1-abs(PN(p*15+(vector)noise("perlin",p*7)*.7)),6), g=PN(p*30)+.5*PN(p*64)+.28*PN(p*140);
+    float heat=.80+.40*g-.36*cr+.30*PN(p*9);
+    em=mix(color(1,.34,.06),color(1,.74,.36),smoothstep(.40,1.10,heat))*(.30+1.9*heat*heat*heat); base=color(.3,.22,.15); rough=.4; spec=.15; h=.0030*g; }
+  normal Nn=normalize(calculatenormal(P+N*h)); if(dot(Nn,I)<0) Nn=N;
+  Out=base*diffuse(Nn)+spec*color(.95,.8,.65)*microfacet("ggx",Nn,rough,1.5,0)+em*emission();
+}

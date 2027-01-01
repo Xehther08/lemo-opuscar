@@ -1,0 +1,8 @@
+out/
+tex/
+dbg/
+__pycache__/
+*.oso
+dbg_*.py
+osl/dbg.osl
+earth-split.mp4
