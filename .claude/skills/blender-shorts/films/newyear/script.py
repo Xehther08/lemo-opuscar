@@ -1,0 +1,38 @@
+# spoken text; caption phrases split by |  (spoken~shown)
+L=[
+"Why do we celebrate|New Year's?",
+'Out in space,|nothing special happens.|Earth just finishes|another lap|around the sun.',
+'The party began|in ancient Babylon,|about four thousand~about 4,000|years ago.',
+'It was in spring,|when the barley|was ready to cut.',
+'And a priest|slapped the king|in the face.',
+'If the king cried,|it meant|a good year.',
+'The early Romans|started their year|in March.',
+"That's why September|means seven,|and December|means ten.",
+'Then, in one fifty-three BC,~Then, in 153 BC,|Rome was at war|in Spain.',
+'It needed|new leaders fast.|So they started the job|early.|On January first.~On January 1st.',
+'January gets its name|from Janus,|a god with two faces.',
+'One looks back.|The other|looks ahead.',
+'Later, Julius Caesar|fixed the messy calendar.|But first,|he needed one year|with four hundred~with 445 days.|and forty-five days.~with 445 days.',
+'England still waited|until March twenty-fifth.~until March 25th.|Right up to|seventeen fifty-two.~1752.',
+'So the date|is just an old|Roman habit.',
+'But the reason|never changed.|Everyone gets|to start again.',
+'Happy New Year!']
+# the same words, directed for the voice
+ACTED=[
+"[excited] WHY do we CELEBRATE New YEAR'S?!",
+'[curious] Out in SPACE, NOTHING special happens! Earth just finishes ANOTHER LAP around the SUN!',
+'[excited] The PARTY began in ancient BABYLON, about FOUR THOUSAND years ago!',
+'[happy] It was in SPRING, when the BARLEY was ready to CUT!',
+'[surprised] And a PRIEST SLAPPED the KING in the FACE!',
+'[laughing] If the king CRIED, it meant a GOOD year!',
+'[excited] The early ROMANS started their year in MARCH!',
+"[amazed] That's why SEPTEMBER means SEVEN, and DECEMBER means TEN!",
+'[excited] Then, in one fifty-THREE BC, Rome was at WAR in SPAIN!',
+'[excited] It needed new LEADERS FAST! So they started the job EARLY! On JANUARY FIRST!',
+'[amazed] JANUARY gets its name from JANUS, a god with TWO FACES!',
+'[curious] ONE looks BACK! The OTHER looks AHEAD!',
+'[excited] Later, Julius CAESAR fixed the MESSY calendar! But FIRST, he needed ONE year with FOUR HUNDRED and FORTY-FIVE DAYS!',
+'[laughing] ENGLAND still waited until MARCH twenty-FIFTH! Right up to seventeen FIFTY-TWO!',
+'[happy] So the DATE is just an old ROMAN habit!',
+'[excited] But the REASON never CHANGED! EVERYONE gets to START AGAIN!',
+'[excited] Happy NEW YEAR!']
