@@ -215,11 +215,19 @@ def E2():  # slow motion, seen from the other side of the blow
 def skinpt(h,dx,dz):  # a point on the face, seen from straight in front (person standing still)
     dg=bpy.context.evaluated_depsgraph_get();bpy.context.view_layer.update();o=h.body.evaluated_get(dg);M=o.matrix_world.inverted();f=face_at(h);ok,p,n,_=o.ray_cast(M@(f+V((dx,-.4,dz))),(M.to_3x3()@V((0,1,0))).normalized());return (o.matrix_world@p if ok else f+V((dx,-.03,dz)))
 def F1():  # he must cry
-    temple();k=king(0,0,0);area((-1.0,-1.6,2.3),(0,0,1.6),.5,32,(1,.82,.60));area((1.3,.9,2.2),(0,0,1.6),.5,40,(.5,.68,1));m=newmat('tear');b=m[2];b.inputs['Base Color'].default_value=(.68,.86,1,1);b.inputs['Roughness'].default_value=.02;b.inputs['Specular IOR Level'].default_value=1;b.inputs['Coat Weight'].default_value=1;b.inputs['Alpha'].default_value=.34;b.inputs['IOR'].default_value=1.33;b.inputs['Emission Color'].default_value=(.6,.8,1,1);b.inputs['Emission Strength'].default_value=.10;TE=[ball(.5,m[0],sc=(.0085,.0060,.0125),n=20) for _ in range(4)];c=cam((0,-1,1.6),(0,0,1.6),30,.7,2.8);D=1.85
+    temple();k=king(0,0,0);area((-1.0,-1.6,2.3),(0,0,1.6),.5,32,(1,.82,.60));area((1.3,.9,2.2),(0,0,1.6),.5,40,(.5,.68,1));m=newmat('tear');b=m[2];[b.inputs[a].__setattr__('default_value',v) for a,v in {'Base Color':(1,1,1,1),'Roughness':0,'Transmission Weight':1,'IOR':1.45,'Emission Color':(.7,.86,1,1),'Emission Strength':.03}.items()];TE=[ball(.5,m[0],sc=(.0085,.0060,.0125),n=20) for _ in range(4)];
+    WET=[]
+    for s in (-1,1):  # the wet streak a tear leaves
+        cu=bpy.data.curves.new('wet','CURVE');cu.dimensions='3D';cu.bevel_depth=.0021;cu.bevel_resolution=4;cu.use_fill_caps=True;cu.materials.append(m[0]);sp=cu.splines.new('POLY');sp.points.add(13);o=bpy.data.objects.new('wet',cu);bpy.context.scene.collection.objects.link(o);WET.append((s,o,sp))
+    for o in TE+[w[1] for w in WET]: o.visible_shadow=False
+    c=cam((0,-1,1.6),(0,0,1.6),30,.7,2.8);D=1.85
     def up(t):
         k.reset();k.stand();k.head(3,0,0);k.look(-4,0);k.expr({'sad':1.15,'worry':.35},eye_closure=blink(t,.35),mouth_protusion=.25+.1*math.sin(t*16));k.apply();bpy.context.view_layer.update()
         for i,o in enumerate(TE):
-            s=(-1,1)[i%2];q=cl((t-.10-.42*i)/1.0);o.hide_render=q<=0 or q>=1;p=skinpt(k,s*(.034+.010*q),lr(-.018,-.088,q**1.5));o.location=p+V((0,-.0012,0));e=lr(.7,1.15,cl(q*3));o.scale=(.0066*e,.0045*e,.0115*e)
+            s=(-1,1)[i%2];q=cl((t-.10-.42*i)/1.0);o.hide_render=q<=0 or q>=1;p=skinpt(k,s*(.034+.010*q),lr(-.018,-.088,q**1.5));o.location=p+V((0,-.0012,0));e=lr(.7,1.15,cl(q*3));o.scale=(.0088*e,.0058*e,.0140*e)
+        for i,(s,o,sp) in enumerate(WET):
+            q=cl((t-.10-.42*i)/1.0);o.hide_render=q<=.02
+            for j,pt in enumerate(sp.points): a=q*j/13;p=skinpt(k,s*(.034+.010*a),lr(-.018,-.088,a**1.5));pt.co=(p.x,p.y-.0002,p.z,1);pt.radius=.45+.55*j/13
         u=t/D;f=face_at(k);shotcam(c,(lr(.10,.03,u),lr(-.95,-.66,u),f.z-.01),(0,f.y,f.z-.045),t,33,f,.35,lr(-3,1,u),209)
     return up,D
 def F2():  # a good year!
